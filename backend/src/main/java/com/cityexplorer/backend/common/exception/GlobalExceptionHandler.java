@@ -137,4 +137,14 @@ public class GlobalExceptionHandler {
                                                 "message", "An unexpected error occurred"));
         }
 
+        @ExceptionHandler(InvalidRefreshTokenException.class)
+        public ResponseEntity<Map<String, Object>> handleInvalidRefreshToken(
+                        InvalidRefreshTokenException exception) {
+
+                return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(Map.of(
+                                "status", 401,
+                                "error", "Unauthorized",
+                                "message", "Invalid or expired refresh token"));
+        }
+
 }
