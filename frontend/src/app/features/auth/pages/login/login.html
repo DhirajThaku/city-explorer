@@ -46,7 +46,11 @@
             <p class="error-text">{{errorMessage()}}</p>
         }
 
-        <button type="submit" class="login-button" [disabled]="loading()">
+        @if(successMessage()){
+            <p class="success-text">{{successMessage()}}</p>
+        }
+
+        <button type="submit" class="login-button" [disabled]="loading() || loginForm.invalid">
           {{loading() ? 'Logging in..' : 'Login'}}
         </button>
       </form>

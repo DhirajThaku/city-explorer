@@ -20,5 +20,5 @@ export interface LoginResponse {
     id: number;
     name: string;
     email: string;
-    accesstoken: string;
+    accessToken: string;
 }
