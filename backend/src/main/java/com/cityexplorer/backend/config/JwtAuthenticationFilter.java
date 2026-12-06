@@ -16,6 +16,7 @@ import com.cityexplorer.backend.user.repository.UserRepository;
 import com.cityexplorer.backend.user.service.JwtService;
 
 import io.jsonwebtoken.Claims;
+import io.jsonwebtoken.ExpiredJwtException;
 import io.jsonwebtoken.JwtException;
 import java.util.Collections;
 import java.util.List;
@@ -89,9 +90,31 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
                         + (SecurityContextHolder.getContext().getAuthentication() != null));
             }
 
+        } catch (ExpiredJwtException e) {
+            SecurityContextHolder.clearContext();
+            response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
+            response.setContentType("application/json");
+            response.getWriter().write("""
+                    {
+                        "status": 401,
+                        "code": "ACCESS_TOKEN_EXPIRED",
+                        "message": "Access token has expired"
+                    }
+                    """);
+
+            return;
         } catch (JwtException | IllegalArgumentException | UsernameNotFoundException ex) {
             SecurityContextHolder.clearContext();
-            response.sendError(HttpServletResponse.SC_UNAUTHORIZED, "Invalid or expired JWT");
+
+            response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
+            response.setContentType("application/json");
+            response.getWriter().write("""
+                    {
+                        "status": 401,
+                        "code": "INVALID_ACCESS_TOKEN",
+                        "message": "Invalid access token"
+                    }
+                    """);
             return;
         }
         filterChain.doFilter(request, response);
