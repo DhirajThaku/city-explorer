@@ -22,3 +22,7 @@ export interface LoginResponse {
     email: string;
     accessToken: string;
 }
+
+export interface RefreshResponse {
+    accessToken: string
+}

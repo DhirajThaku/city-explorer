@@ -6,7 +6,7 @@ import { filter, finalize, Observable, of, shareReplay, switchMap, tap, throwErr
 //shares an ongoing CSRF initialization request
 let csrfInitialization$: Observable<string> | null = null;
 export const csrfInterceptor: HttpInterceptorFn = (req, next) => {
-    debugger;
+
     const document = inject(DOCUMENT);
 
     const apiOrigin = new URL(environment.apiUrl).origin;

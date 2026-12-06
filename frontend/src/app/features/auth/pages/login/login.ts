@@ -2,8 +2,10 @@ import { Component, inject, signal } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { AuthService } from '../../../../core/services/auth';
-import { finalize } from 'rxjs';
+import { catchError, finalize, forkJoin, of } from 'rxjs';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { HttpClient } from '@angular/common/http';
+import { environment } from '../../../../../enviroments/enviroment';
 
 @Component({
   imports: [RouterLink, ReactiveFormsModule],
@@ -30,6 +32,7 @@ export class Login {
     })
   });
 
+
   //Signals for UI state
   loading = signal(false);
   errorMessage = signal('');
@@ -42,6 +45,56 @@ export class Login {
         this.errorMessage.set('');
       });
   }
+
+  private http = inject(HttpClient);
+
+  // testProtectedEndpoint(): void {
+  //   this.http.get(`${environment.apiUrl}/itineraries`)
+  //     .subscribe({
+  //       next: response => {
+  //         console.log('Protected API response:', response);
+  //       },
+  //       error: error => {
+  //         console.log('Protected API error:', error);
+  //       }
+  //     });
+  // }
+
+  // testRefreshFlow(): void {
+  //   // Deliberately replace the valid token with an invalid one
+  //   this.authService.setAccessToken('invalid-token');
+
+  //   // Call a protected endpoint
+  //   this.http.get(`${environment.apiUrl}/itineraries`)
+  //     .subscribe({
+  //       next: response => {
+  //         console.log('Refresh flow successful:', response);
+  //       },
+  //       error: error => {
+  //         console.log('Refresh flow failed:', error);
+  //       }
+  //     });
+  // }
+
+  // testConcurrentRefresh(): void {
+  //   // Set an invalid access token
+  //   //  this.authService.setAccessToken('invalid-token');
+
+  //   forkJoin([
+  //     this.http.get(`${environment.apiUrl}/itineraries`).pipe(
+  //       catchError(error => of(error))
+  //     ),
+  //     this.http.get(`${environment.apiUrl}/itineraries`).pipe(
+  //       catchError(error => of(error))
+  //     ),
+  //     this.http.get(`${environment.apiUrl}/itineraries`).pipe(
+  //       catchError(error => of(error))
+  //     )
+  //   ]).subscribe(results => {
+  //     console.log('Concurrent refresh results:', results);
+  //   });
+  // }
+
   onSubmit(): void {
     if (this.loginForm.invalid) {
       this.loginForm.markAllAsTouched();

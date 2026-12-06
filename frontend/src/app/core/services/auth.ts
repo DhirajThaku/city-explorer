@@ -1,6 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable, signal } from '@angular/core';
-import { LoginRequest, LoginResponse, RegisterRequest, RegisterResponse } from './models/auth.model';
+import { LoginRequest, LoginResponse, RefreshResponse, RegisterRequest, RegisterResponse } from './models/auth.model';
 import { environment } from '../../../enviroments/enviroment';
 import { Observable, tap } from 'rxjs';
 
@@ -41,6 +41,20 @@ export class AuthService {
     login(request: LoginRequest): Observable<LoginResponse> {
         return this.http.post<LoginResponse>(
             `${environment.apiUrl}/auth/login`, request,
+            { withCredentials: true }
+        ).pipe(
+            tap(
+                response => {
+                    this.setAccessToken(response.accessToken);
+                }
+            )
+        );
+    }
+
+    refresh(): Observable<RefreshResponse> {
+        return this.http.post<RefreshResponse>(
+            `${environment.apiUrl}/auth/refresh`,
+            {},
             { withCredentials: true }
         ).pipe(
             tap(
