@@ -1,7 +1,9 @@
-import { Routes } from '@angular/router';
-import { Login } from './features/auth/pages/login/login';
-import { Register } from './features/auth/pages/register/register';
 
+import { Routes } from '@angular/router';
+import { AuthLayout } from './layouts/auth-layout/auth-layout';
+import { guestGuard } from './core/guards/guest.guard';
+import { MainLayout } from './layouts/main-layout/main-layout';
+import { authGuard } from './core/guards/auth.guard';
 
 export const routes: Routes = [
     {
@@ -11,11 +13,42 @@ export const routes: Routes = [
     },
 
     {
-        path: 'login',
-        component: Login
+        path: '',
+        component: AuthLayout,
+        children: [
+            {
+                path: 'login',
+                canActivate: [guestGuard],
+                loadComponent: () =>
+                    import('./features/auth/pages/login/login')
+                        .then(m => m.Login)
+            },
+            {
+                path: 'register',
+                canActivate: [guestGuard],
+                loadComponent: () =>
+                    import('./features/auth/pages/register/register')
+                        .then(m => m.Register)
+            }
+        ]
     },
     {
-        path: 'register',
-        component: Register
+        path: '',
+        component: MainLayout,
+        canActivate: [authGuard],
+        children: [
+            {
+                path: 'dashboard',
+                loadComponent: () =>
+                    import('./features/dashboard/pages/dashboard/dashboard')
+                        .then(m => m.Dashboard)
+
+            }
+        ]
+
+    },
+    {
+        path: '**',
+        redirectTo: 'login'
     }
 ];
