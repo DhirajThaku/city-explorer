@@ -16,9 +16,18 @@ export class MainLayout {
     private router = inject(Router);
     errorMessage = signal<null | string>(null);
 
+
+    //to avoid the multiple request calls to logout we can configure the loggingout
+    isLoggingOut = signal(false);
+
     logout(): void {
 
+        if (this.isLoggingOut()) {
+            return;
+        }
+
         this.errorMessage.set(null);
+        this.isLoggingOut.set(true);
 
         this.authService.logout().subscribe({
 

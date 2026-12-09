@@ -14,8 +14,9 @@
     <button
     type="button"
     class="logout-button"
-    (click)="logout()">
-       Logout
+    (click)="logout()"
+    [disabled]="isLoggingOut()">
+       {{isLoggingOut()? 'Logging out..' : 'Logout'}}
     </button>
 </header>
 

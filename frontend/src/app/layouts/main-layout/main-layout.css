@@ -1,6 +1,9 @@
 
 /* Application header */
 
+
+/* Application header */
+
 .app-header {
     position: sticky;
     top: 0;
@@ -13,9 +16,11 @@
     min-height: 76px;
     padding: 0 clamp(22px, 5vw, 76px);
 
-    background: rgba(255, 255, 255, 0.96);
+    background-color: #ffffff;
     border-bottom: 1px solid #e9ebef;
+    box-shadow: 0 4px 16px rgba(23, 34, 53, 0.04);
 }
+
 
 /* Brand */
 
@@ -155,4 +160,10 @@
     .app-content {
         padding: 16px;
     }
+}
+
+.logout-button:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+    transform: none;
 }
