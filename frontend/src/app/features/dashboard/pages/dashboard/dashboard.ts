@@ -1,14 +1,15 @@
 
 import { Component, inject, signal } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
-import { finalize } from 'rxjs';
+import { finalize, timer } from 'rxjs';
 
 import { PlaceService } from '../../../places/services/place.service';
 import { Place } from '../../../places/models/place.model';
+import { RouterLink } from '@angular/router';
 
 @Component({
     selector: 'app-dashboard',
-    imports: [ReactiveFormsModule],
+    imports: [ReactiveFormsModule, RouterLink],
     templateUrl: './dashboard.html',
     styleUrl: './dashboard.css'
 })
@@ -23,6 +24,7 @@ export class Dashboard {
     readonly places = signal<Place[]>([]);
     readonly isSearching = signal(false);
     readonly hasSearched = signal(false);
+    readonly showSearchingLabel = signal(false);
     readonly errorMessage = signal<string | null>(null);
 
     search(): void {
@@ -37,13 +39,23 @@ export class Dashboard {
         }
 
         this.isSearching.set(true);
+        this.showSearchingLabel.set(false);
         this.hasSearched.set(true);
         this.errorMessage.set(null);
         this.places.set([]);
 
+        // Show loading feedback only if the request takes longer than 300ms.
+        const loadingIndicator = timer(300).subscribe(() => {
+            this.showSearchingLabel.set(true);
+        });
+
         this.placeService.searchPlaces(destination)
             .pipe(
-                finalize(() => this.isSearching.set(false))
+                finalize(() => {
+                    loadingIndicator.unsubscribe();
+                    this.isSearching.set(false);
+                    this.showSearchingLabel.set(false);
+                })
             )
             .subscribe({
                 next: (response) => {

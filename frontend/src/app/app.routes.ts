@@ -43,6 +43,12 @@ export const routes: Routes = [
                     import('./features/dashboard/pages/dashboard/dashboard')
                         .then(m => m.Dashboard)
 
+            },
+            {
+                path: 'places/:id',
+                loadComponent: () =>
+                    import('./features/places/pages/place-details/place-details')
+                        .then(m => m.PlaceDetails)
             }
         ]
 

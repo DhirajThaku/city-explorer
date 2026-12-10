@@ -1,0 +1,41 @@
+@if (isLoading()) {
+<section class="page-state">
+  <p>Loading place details...</p>
+</section>
+} @else if (errorMessage()) {
+<section class="page-state error-state">
+  <h2>Unable to display this place</h2>
+  <p>{{ errorMessage() }}</p>
+</section>
+} @else if (place(); as currentPlace) {
+<main class="place-details">
+
+  <section class="place-hero">
+    @if (currentPlace.imageUrl) {
+    <img class="place-hero-image" [src]="currentPlace.imageUrl" [alt]="currentPlace.name" />
+    }
+
+    <div class="place-hero-overlay"></div>
+
+    <div class="place-hero-content">
+      <p class="place-eyebrow">
+        {{ currentPlace.state }}, {{ currentPlace.country }}
+      </p>
+
+      <h1>{{ currentPlace.name }}</h1>
+    </div>
+  </section>
+
+  <section class="place-overview">
+    <div class="section-heading">
+      <p class="section-eyebrow">DISCOVER THE PLACE</p>
+      <h2>About {{ currentPlace.name }}</h2>
+    </div>
+
+    <p class="place-description">
+      {{ currentPlace.description }}
+    </p>
+  </section>
+
+</main>
+}

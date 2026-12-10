@@ -1,0 +1,136 @@
+
+.place-details {
+    width: 100%;
+    min-height: 100vh;
+    background: #f8fafc;
+}
+
+/* Hero section */
+
+.place-hero {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    min-height: 440px;
+    padding: 64px 8%;
+    overflow: hidden;
+    background: #1e293b;
+}
+
+.place-hero-image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.place-hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        90deg,
+        rgba(15, 23, 42, 0.82) 0%,
+        rgba(15, 23, 42, 0.48) 55%,
+        rgba(15, 23, 42, 0.12) 100%
+    );
+}
+
+.place-hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 850px;
+    color: #ffffff;
+}
+
+.place-eyebrow {
+    margin: 0 0 16px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #cbd5e1;
+}
+
+.place-hero-content h1 {
+    margin: 0;
+    font-size: clamp(38px, 6vw, 68px);
+    line-height: 1.08;
+    font-weight: 700;
+    letter-spacing: -1.8px;
+}
+
+/* Place overview */
+
+.place-overview {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 76px 32px 100px;
+}
+
+.section-heading {
+    margin-bottom: 24px;
+}
+
+.section-eyebrow {
+    margin: 0 0 12px;
+    color: #0d9488;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.section-heading h2 {
+    margin: 0;
+    color: #0f172a;
+    font-size: clamp(28px, 4vw, 38px);
+    font-weight: 700;
+    letter-spacing: -0.8px;
+}
+
+.place-description {
+    max-width: 850px;
+    margin: 0;
+    color: #475569;
+    font-size: 17px;
+    line-height: 1.9;
+}
+
+/* Loading and error states */
+
+.page-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 60vh;
+    padding: 32px;
+    text-align: center;
+    color: #475569;
+}
+
+.error-state h2 {
+    margin-bottom: 8px;
+    color: #0f172a;
+}
+
+.error-state p {
+    color: #64748b;
+}
+
+/* Responsive layout */
+
+@media (max-width: 768px) {
+    .place-hero {
+        min-height: 360px;
+        padding: 48px 24px;
+    }
+
+    .place-overview {
+        padding: 52px 24px 72px;
+    }
+
+    .place-description {
+        font-size: 15px;
+    }
+}

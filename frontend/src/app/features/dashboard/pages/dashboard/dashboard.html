@@ -1,148 +1,155 @@
-
 <section class="dashboard">
 
-    <section class="hero">
-       
-<form class="hero-search" [formGroup]="searchForm" (ngSubmit)="search()">
+  <section class="hero">
+    <div class="hero-overlay"></div>
 
-    <div class="search-icon">⌕</div>
+    <div class="hero-content">
 
-    <div class="search-text">
-        <label for="destination">START YOUR JOURNEY</label>
+      <span class="hero-eyebrow">
+        DISCOVER · EXPLORE · EXPERIENCE
+      </span>
 
-        <input
-            id="destination"
-            type="text"
-            formControlName="destination"
-            placeholder="Where do you want to go?"
-            autocomplete="off"
-        />
+      <h1>
+        The world is<br>
+        <span>yours to explore.</span>
+      </h1>
+
+      <p>
+        Discover extraordinary destinations, uncover hidden
+        gems, and turn your travel dreams into unforgettable journeys.
+      </p>
+
+      <form class="hero-search" [formGroup]="searchForm" (ngSubmit)="search()">
+        <span class="search-icon" aria-hidden="true"></span>
+
+        <div class="search-text">
+          <label for="destination">WHERE WOULD YOU LIKE TO GO?</label>
+
+          <input id="destination" type="text" formControlName="destination" placeholder="Search cities, countries..."
+            autocomplete="off" />
+        </div>
+
+        <button class="search-action" type="submit" [disabled]="isSearching()">
+          {{ showSearchingLabel() ? 'Searching...' : 'Explore' }}
+          <span>→</span>
+        </button>
+      </form>
+
     </div>
-
-    <button class="search-action" type="submit" [disabled]="isSearching()">
-        {{ isSearching() ? 'Searching...' : 'Explore' }}
-        <span>→</span>
-    </button>
-
-</form>
-
-    </section>
+  </section>
 
 
 
-<!-- Search Results -->
-<section class="search-results" aria-live="polite">
+  <!-- Search Results -->
+  <section class="search-results" aria-live="polite">
 
-    @if (isSearching()) {
-        <p class="search-status">Searching destinations...</p>
+    @if (showSearchingLabel()){
+    <p class="search-status">Searching destinations...</p>
     }
 
     @if (errorMessage()) {
-        <p class="search-error">{{ errorMessage() }}</p>
+    <p class="search-error">{{ errorMessage() }}</p>
     }
 
     @if (hasSearched() && !isSearching() && !errorMessage()) {
 
-        @if (places().length > 0) {
+    @if (places().length > 0) {
 
-            <div class="results-heading">
-                <h2>Search results</h2>
-                <span>{{ places().length }} destinations found</span>
-            </div>
-
-            <div class="destination-grid">
-
-                @for (place of places(); track place.id) {
-
-                    <article class="destination-card">
-
-                        <div class="destination-image">
-                            @if (place.imageUrl) {
-                                <img
-                                    [src]="place.imageUrl"
-                                    [alt]="place.name"
-                                />
-                            }
-                        </div>
-
-                        <div class="destination-info">
-                            <span class="destination-category">
-                                {{ place.type }}
-                            </span>
-
-                            <h3>{{ place.name }}</h3>
-
-                            <p>{{ place.state }}, {{ place.country }}</p>
-
-                            <p>{{ place.description }}</p>
-                        </div>
-
-                    </article>
-
-                }
-
-            </div>
-
-        } @else {
-
-            <p class="search-status">
-                No destinations found. Try another destination.
-            </p>
-
-        }
-
-    }
-
-</section>
-
-
-    
-<section class="featured-section">
-
-    <div class="section-heading">
-        <div>
-            <span class="section-eyebrow">CURATED FOR YOU</span>
-            <h2>Explore popular destinations</h2>
-            <p>Discover places worth adding to your next journey.</p>
-        </div>
-
-        <a href="#" class="view-all">
-            View all destinations <span>→</span>
-        </a>
+    <div class="results-heading">
+      <h2>Search results</h2>
+      <span>{{ places().length }} destinations found</span>
     </div>
 
     <div class="destination-grid">
 
-        <article class="destination-card">
-            <div class="destination-image kyoto"></div>
-            <div class="destination-info">
-                <span class="destination-category">CULTURE & HERITAGE</span>
-                <h3>Kyoto, Japan</h3>
-                <p>Ancient temples and timeless streets.</p>
-            </div>
-        </article>
+      @for (place of places(); track place.id) {
 
-        <article class="destination-card">
-            <div class="destination-image switzerland"></div>
-            <div class="destination-info">
-                <span class="destination-category">NATURE & ADVENTURE</span>
-                <h3>Swiss Alps, Switzerland</h3>
-                <p>Discover breathtaking mountain landscapes.</p>
-            </div>
-        </article>
+      <a class="destination-card" [routerLink]="['/places', place.id]">
 
-        <article class="destination-card">
-            <div class="destination-image bali"></div>
-            <div class="destination-info">
-                <span class="destination-category">BEACH & RELAXATION</span>
-                <h3>Bali, Indonesia</h3>
-                <p>Experience tropical beauty and serenity.</p>
-            </div>
-        </article>
+        <div class="destination-image">
+          @if (place.imageUrl) {
+          <img [src]="place.imageUrl" [alt]="place.name" />
+          }
+        </div>
+
+        <div class="destination-info">
+          <span class="destination-category">
+            {{ place.type }}
+          </span>
+
+          <h3>{{ place.name }}</h3>
+
+          <p>{{ place.state }}, {{ place.country }}</p>
+
+          <p>{{ place.description }}</p>
+        </div>
+
+      </a>
+
+      }
 
     </div>
 
-</section>
+    } @else {
+
+    <p class="search-status">
+      No destinations found. Try another destination.
+    </p>
+
+    }
+
+    }
+
+  </section>
+
+
+
+  <section class="featured-section">
+
+    <div class="section-heading">
+      <div>
+        <span class="section-eyebrow">CURATED FOR YOU</span>
+        <h2>Explore popular destinations</h2>
+        <p>Discover places worth adding to your next journey.</p>
+      </div>
+
+      <a href="#" class="view-all">
+        View all destinations <span>→</span>
+      </a>
+    </div>
+
+    <div class="destination-grid">
+
+      <article class="destination-card">
+        <div class="destination-image kyoto"></div>
+        <div class="destination-info">
+          <span class="destination-category">CULTURE & HERITAGE</span>
+          <h3>Kyoto, Japan</h3>
+          <p>Ancient temples and timeless streets.</p>
+        </div>
+      </article>
+
+      <article class="destination-card">
+        <div class="destination-image switzerland"></div>
+        <div class="destination-info">
+          <span class="destination-category">NATURE & ADVENTURE</span>
+          <h3>Swiss Alps, Switzerland</h3>
+          <p>Discover breathtaking mountain landscapes.</p>
+        </div>
+      </article>
+
+      <article class="destination-card">
+        <div class="destination-image bali"></div>
+        <div class="destination-info">
+          <span class="destination-category">BEACH & RELAXATION</span>
+          <h3>Bali, Indonesia</h3>
+          <p>Experience tropical beauty and serenity.</p>
+        </div>
+      </article>
+
+    </div>
+
+  </section>
 
 
 </section>
