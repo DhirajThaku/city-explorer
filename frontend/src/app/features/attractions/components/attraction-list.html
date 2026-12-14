@@ -1,0 +1,64 @@
+<section class="attractions-section">
+
+  <div class="section-heading">
+    <p class="section-eyebrow">EXPLORE THE CITY</p>
+    <h2>Popular Attractions</h2>
+    <p class="section-description">
+      Discover the places and experiences that make this city special.
+    </p>
+  </div>
+
+  @if (isLoading()) {
+  <div class="attraction-state">
+    <p>Loading attractions...</p>
+  </div>
+  } @else if (errorMessage()) {
+  <div class="attraction-state error-state">
+    <p>{{ errorMessage() }}</p>
+  </div>
+  } @else if (attractions().length === 0) {
+  <div class="attraction-state">
+    <p>No attractions are currently available for this city.</p>
+  </div>
+  } @else {
+  <div class="attractions-grid">
+    @for (attraction of attractions(); track attraction.id) {
+    <article class="attraction-card">
+
+      @if (attraction.imageUrl) {
+      <img class="attraction-image" [src]="attraction.imageUrl" [alt]="attraction.name" loading="lazy" />
+      } @else {
+      <div class="attraction-image-placeholder">
+        <span>Image coming soon</span>
+      </div>
+      }
+
+      <div class="attraction-content">
+
+        @if (attraction.category) {
+        <p class="attraction-category">
+          {{ attraction.category }}
+        </p>
+        }
+
+        <h3>{{ attraction.name }}</h3>
+
+        @if (attraction.description) {
+        <p class="attraction-description">
+          {{ attraction.description }}
+        </p>
+        }
+
+        @if (attraction.address) {
+        <p class="attraction-address">
+          {{ attraction.address }}
+        </p>
+        }
+
+      </div>
+    </article>
+    }
+  </div>
+  }
+
+</section>

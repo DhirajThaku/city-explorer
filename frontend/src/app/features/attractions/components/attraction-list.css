@@ -1,0 +1,166 @@
+
+.attractions-section {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 32px 100px;
+}
+
+/* Section heading */
+
+.section-heading {
+    margin-bottom: 36px;
+}
+
+.section-eyebrow {
+    margin: 0 0 10px;
+    color: #f07850;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+}
+
+.section-heading h2 {
+    margin: 0 0 12px;
+    color: #172033;
+    font-size: clamp(28px, 4vw, 38px);
+    font-weight: 700;
+}
+
+.section-description {
+    max-width: 600px;
+    margin: 0;
+    color: #64748b;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+/* Attraction grid */
+
+.attractions-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+}
+
+/* Attraction card */
+
+.attraction-card {
+    overflow: hidden;
+    background: #ffffff;
+    border: 1px solid #e8edf3;
+    border-radius: 16px;
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.attraction-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 14px 32px rgba(15, 23, 42, 0.09);
+}
+
+/* Attraction image */
+
+.attraction-image,
+.attraction-image-placeholder {
+    display: block;
+    width: 100%;
+    height: 220px;
+}
+
+.attraction-image {
+    object-fit: cover;
+}
+
+.attraction-image-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #eef2f6;
+    color: #64748b;
+    font-size: 14px;
+}
+
+/* Attraction content */
+
+.attraction-content {
+    padding: 22px;
+}
+
+.attraction-category {
+    margin: 0 0 10px;
+    color: #f07850;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+}
+
+.attraction-content h3 {
+    margin: 0 0 12px;
+    color: #172033;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.attraction-description {
+    display: -webkit-box;
+    overflow: hidden;
+    margin: 0 0 16px;
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.7;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+}
+
+.attraction-address {
+    margin: 0;
+    color: #94a3b8;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* Loading, error and empty states */
+
+.attraction-state {
+    padding: 40px 20px;
+    border: 1px solid #e8edf3;
+    border-radius: 14px;
+    background: #ffffff;
+    color: #64748b;
+    text-align: center;
+}
+
+.attraction-state p {
+    margin: 0;
+}
+
+.error-state {
+    color: #dc2626;
+}
+
+/* Responsive layout */
+
+@media (max-width: 900px) {
+    .attractions-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .attractions-section {
+        padding: 0 20px 64px;
+    }
+
+    .attractions-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .attraction-image,
+    .attraction-image-placeholder {
+        height: 210px;
+    }
+}

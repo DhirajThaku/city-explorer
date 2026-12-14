@@ -3,10 +3,11 @@ import { Component, inject, OnInit, signal } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { PlaceService } from '../../services/place.service';
 import { Place } from '../../models/place.model';
+import { AttractionList } from '../../../attractions/components/attraction-list';
 
 @Component({
   selector: 'app-place-details',
-  imports: [],
+  imports: [AttractionList],
   templateUrl: './place-details.html',
   styleUrl: './place-details.css'
 })
