@@ -46,6 +46,9 @@ public class Attraction {
     @Column(name = "updated_at", insertable = false, updatable = false)
     private LocalDateTime updatedAt;
 
+    @Column(name = "image_url", columnDefinition = "TEXT")
+    private String imageUrl;
+
     protected Attraction() {
         // Required by JPA
     }
@@ -92,5 +95,9 @@ public class Attraction {
 
     public LocalDateTime getUpdatedAt() {
         return updatedAt;
+    }
+
+    public String getImageUrl() {
+        return imageUrl;
     }
 }

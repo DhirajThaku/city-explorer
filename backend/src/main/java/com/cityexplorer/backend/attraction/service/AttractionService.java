@@ -45,7 +45,7 @@ public class AttractionService {
                         attraction.getAddress(),
                         attraction.getLatitude(),
                         attraction.getLongitude(),
-                        attraction.getEntryFee()))
+                        attraction.getEntryFee(), attraction.getImageUrl()))
                 .toList();
     }
 
@@ -61,6 +61,6 @@ public class AttractionService {
                 attraction.getAddress(),
                 attraction.getLatitude(),
                 attraction.getLongitude(),
-                attraction.getEntryFee())).toList();
+                attraction.getEntryFee(), attraction.getImageUrl())).toList();
     }
 }
