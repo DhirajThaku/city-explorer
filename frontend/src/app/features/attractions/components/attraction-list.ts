@@ -2,10 +2,11 @@
 import { Component, inject, input, OnInit, signal } from '@angular/core';
 import { AttractionService } from '../services/attraction.service';
 import { Attraction } from '../models/attraction.model';
+import { ReviewList } from '../../reviews/components/review-list';
 
 @Component({
     selector: 'app-attraction-list',
-    imports: [],
+    imports: [ReviewList],
     templateUrl: './attraction-list.html',
     styleUrl: './attraction-list.css'
 })

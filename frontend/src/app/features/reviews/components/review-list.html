@@ -1,0 +1,52 @@
+<section class="reviews-section">
+
+  <button type="button" class="reviews-toggle" (click)="toggleReviews()">
+
+    {{ isExpanded() ? 'Hide Reviews' : 'View Reviews' }}
+
+  </button>
+
+  @if (isExpanded()) {
+
+  <h4>Customer Reviews</h4>
+
+  @if (isLoading()) {
+  <p class="review-state">Loading reviews...</p>
+  } @else if (errorMessage()) {
+  <p class="review-state error-state">{{ errorMessage() }}</p>
+  } @else if (reviews().length === 0) {
+  <p class="review-state">
+    No reviews yet. Be the first to review this attraction!
+  </p>
+  } @else {
+  <div class="reviews-list">
+    @for (review of reviews(); track review.id) {
+    <article class="review-card">
+
+      <div class="review-rating" [attr.aria-label]="'Rating: ' + review.rating + ' out of 5'">
+
+        <span>
+          {{ '★'.repeat(review.rating) }}{{ '☆'.repeat(5 - review.rating) }}
+        </span>
+
+        <span class="rating-value">
+          {{ review.rating }}/5
+        </span>
+      </div>
+
+      <p class="review-comment">
+        {{ review.comment }}
+      </p>
+
+      <p class="review-date">
+        {{ review.createdAt | date:'mediumDate' }}
+      </p>
+
+    </article>
+    }
+  </div>
+  }
+
+  }
+
+</section>
