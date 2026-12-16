@@ -16,7 +16,7 @@ export class ReviewList {
     readonly attractionId = input.required<number>();
     readonly isExpanded = signal(false);
     readonly reviews = signal<Review[]>([]);
-    readonly hasLoaded = signal(false);
+
     readonly isLoading = signal(true);
     readonly errorMessage = signal<string | null>(null);
 
@@ -29,9 +29,9 @@ export class ReviewList {
 
         this.isExpanded.set(true);
 
-        if (!this.hasLoaded()) {
-            this.loadReviews();
-        }
+
+        this.loadReviews();
+
     }
 
     private loadReviews(): void {
@@ -41,7 +41,7 @@ export class ReviewList {
         this.reviewService.getReviewsByAttractionId(this.attractionId()).subscribe({
             next: (reviews) => {
                 this.reviews.set(reviews);
-                this.hasLoaded.set(true);
+
                 this.isLoading.set(false);
             },
             error: () => {
