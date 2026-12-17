@@ -1,6 +1,6 @@
 import { Component, inject, signal } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../../../core/services/auth';
 import { catchError, finalize, forkJoin, of } from 'rxjs';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
@@ -17,6 +17,7 @@ export class Login {
 
   //inject authservice to call the login observable
   private authService = inject(AuthService);
+  private router = inject(Router);
 
 
 
@@ -106,6 +107,7 @@ export class Login {
     this.successMessage.set('');
     this.loading.set(true);
 
+
     const loginRequest = this.loginForm.getRawValue();
     this.authService.login(loginRequest)
       .pipe(finalize(() => this.loading.set(false)))
@@ -117,6 +119,7 @@ export class Login {
           //token handling will be implemented separately
 
           console.log("Login access token stored:", this.authService.getAccessToken());
+          this.router.navigate(['/dashboard']);
 
         },
         error: (error) => {

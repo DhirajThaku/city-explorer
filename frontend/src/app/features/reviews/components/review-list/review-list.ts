@@ -1,11 +1,12 @@
 import { Component, inject, input, OnInit, signal } from "@angular/core";
-import { ReviewService } from "../services/review.service";
-import { Review } from "../models/review.model";
+import { ReviewService } from "../../services/review.service";
+import { Review } from "../../models/review.model";
 import { DatePipe } from "@angular/common";
+import { ReviewForm } from "../review-form/review-form";
 
 @Component({
     selector: 'app-review-list',
-    imports: [DatePipe],
+    imports: [DatePipe, ReviewForm],
     templateUrl: './review-list.html',
     styleUrl: './review-list.css'
 })
@@ -32,6 +33,10 @@ export class ReviewList {
 
         this.loadReviews();
 
+    }
+
+    onReviewSubmitted(): void {
+        this.loadReviews();
     }
 
     private loadReviews(): void {

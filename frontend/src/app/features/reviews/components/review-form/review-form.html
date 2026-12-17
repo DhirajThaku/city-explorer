@@ -1,0 +1,60 @@
+@if (authService.authStatus() === 'loading') {
+<p class="form-info">Checking your login status...</p>
+} @else if (authService.authStatus() === 'unauthenticated') {
+<p class="form-info">
+  Please log in to write a review.
+</p>
+} @else {
+<form [formGroup]="reviewForm" (ngSubmit)="onSubmit()" class="review-form">
+
+  <div class="form-group">
+    <label for="rating">Your Rating</label>
+
+    <select id="rating" formControlName="rating">
+      <option [ngValue]="null">Select a rating</option>
+      <option [ngValue]="5">5 - Excellent</option>
+      <option [ngValue]="4">4 - Very Good</option>
+      <option [ngValue]="3">3 - Good</option>
+      <option [ngValue]="2">2 - Fair</option>
+      <option [ngValue]="1">1 - Poor</option>
+    </select>
+
+    @if (reviewForm.controls.rating.touched &&
+    reviewForm.controls.rating.hasError('required')) {
+    <small class="error-text">Please select a rating.</small>
+    }
+  </div>
+
+  <div class="form-group">
+    <label for="comment">Your Review</label>
+
+    <textarea id="comment" formControlName="comment" rows="4" maxlength="2000"
+      placeholder="Share your experience..."></textarea>
+
+    @if (reviewForm.controls.comment.touched &&
+    reviewForm.controls.comment.hasError('required')) {
+    <small class="error-text">Review comment is required.</small>
+    }
+
+    @if (reviewForm.controls.comment.touched &&
+    reviewForm.controls.comment.hasError('maxlength')) {
+    <small class="error-text">
+      Review cannot exceed 2000 characters.
+    </small>
+    }
+  </div>
+
+  @if (errorMessage()) {
+  <p class="error-text">{{ errorMessage() }}</p>
+  }
+
+  @if (successMessage()) {
+  <p class="success-text">{{ successMessage() }}</p>
+  }
+
+  <button type="submit" class="submit-review-button" [disabled]="isLoading() || reviewForm.invalid">
+    {{ isLoading() ? 'Submitting...' : 'Submit Review' }}
+  </button>
+
+</form>
+}

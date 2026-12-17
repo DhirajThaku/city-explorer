@@ -8,6 +8,7 @@
 
   @if (isExpanded()) {
 
+  <app-review-form [attractionId]="attractionId()" (reviewSubmitted)="onReviewSubmitted()" />
   <h4>Customer Reviews</h4>
 
   @if (isLoading()) {

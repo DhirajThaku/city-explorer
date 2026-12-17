@@ -82,7 +82,7 @@ export class ReviewService {
             //invalidate cached reviews
             tap(() => {
 
-                this.inflightRequests.delete(attractionId);
+                this.reviewCache.delete(attractionId);
             }
 
             )

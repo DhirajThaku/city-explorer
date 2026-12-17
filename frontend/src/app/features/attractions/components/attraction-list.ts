@@ -2,7 +2,7 @@
 import { Component, inject, input, OnInit, signal } from '@angular/core';
 import { AttractionService } from '../services/attraction.service';
 import { Attraction } from '../models/attraction.model';
-import { ReviewList } from '../../reviews/components/review-list';
+import { ReviewList } from '../../reviews/components/review-list/review-list';
 
 @Component({
     selector: 'app-attraction-list',
