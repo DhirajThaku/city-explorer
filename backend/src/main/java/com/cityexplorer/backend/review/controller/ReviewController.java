@@ -2,6 +2,10 @@ package com.cityexplorer.backend.review.controller;
 
 import java.util.List;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
@@ -45,9 +49,10 @@ public class ReviewController {
     @SecurityRequirements
     @Operation(summary = "Get reviews by attraction ID", description = "Retrieves all reviews submitted for a specific attraction.")
     @GetMapping("/{attractionId}/reviews")
-    public ResponseEntity<List<ReviewResponse>> getReviewsByAttraction(@PathVariable Long attractionId) {
+    public ResponseEntity<Page<ReviewResponse>> getReviewsByAttraction(@PathVariable Long attractionId,
+            @PageableDefault(size = 10, sort = "createdAt", direction = Sort.Direction.DESC) Pageable pageable) {
 
-        List<ReviewResponse> reviews = reviewService.getReviewsByAttraction(attractionId);
+        Page<ReviewResponse> reviews = reviewService.getReviewsByAttraction(attractionId, pageable);
         return ResponseEntity.ok(reviews);
     }
 

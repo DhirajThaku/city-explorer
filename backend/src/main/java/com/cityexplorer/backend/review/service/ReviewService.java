@@ -2,6 +2,8 @@ package com.cityexplorer.backend.review.service;
 
 import java.util.List;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -71,13 +73,14 @@ public class ReviewService {
     }
 
     @Transactional(readOnly = true)
-    public List<ReviewResponse> getReviewsByAttraction(Long attractionId) {
+    public Page<ReviewResponse> getReviewsByAttraction(Long attractionId, Pageable pageable) {
         // check if attraction id is present in attraction table
         Attraction attraction = attractionRepository.findById(attractionId)
                 .orElseThrow(() -> new ResourceNotFoundException("Attraction not found."));
-        List<Review> reviews = reviewRepository.findByAttraction_Id(attractionId);
+        // find the paginated reviews
+        Page<Review> reviews = reviewRepository.findByAttraction_Id(attractionId, pageable);
 
-        return reviews.stream().map(ReviewResponse::new).toList();
+        return reviews.map(ReviewResponse::new);
     }
 
     @Transactional

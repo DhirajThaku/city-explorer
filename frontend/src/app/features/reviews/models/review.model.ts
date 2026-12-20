@@ -12,3 +12,20 @@ export interface Review {
     createdAt: string;
     updatedAt: string;
 }
+
+export interface ReviewPageMetadata {
+    size: number;
+    number: number;
+    totalElements: number;
+    totalPages: number;
+}
+
+export interface PaginatedReviews {
+    content: Review[];
+    page: {
+        size: number;
+        number: number;
+        totalElements: number;
+        totalPages: number;
+    };
+}

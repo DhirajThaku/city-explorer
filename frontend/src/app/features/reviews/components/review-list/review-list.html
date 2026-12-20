@@ -1,20 +1,25 @@
 <section class="reviews-section">
 
   <button type="button" class="reviews-toggle" (click)="toggleReviews()">
-
     {{ isExpanded() ? 'Hide Reviews' : 'View Reviews' }}
-
   </button>
 
   @if (isExpanded()) {
 
-  <app-review-form [attractionId]="attractionId()" (reviewSubmitted)="onReviewSubmitted()" />
-  <h4>Customer Reviews</h4>
+  <div class="reviews-header">
+    <h4>Customer Reviews</h4>
+
+    <button type="button" class="write-review-button" (click)="openReviewForm()">
+      Write a Review
+    </button>
+  </div>
 
   @if (isLoading()) {
   <p class="review-state">Loading reviews...</p>
   } @else if (errorMessage()) {
-  <p class="review-state error-state">{{ errorMessage() }}</p>
+  <p class="review-state error-state">
+    {{ errorMessage() }}
+  </p>
   } @else if (reviews().length === 0) {
   <p class="review-state">
     No reviews yet. Be the first to review this attraction!
@@ -25,7 +30,6 @@
     <article class="review-card">
 
       <div class="review-rating" [attr.aria-label]="'Rating: ' + review.rating + ' out of 5'">
-
         <span>
           {{ '★'.repeat(review.rating) }}{{ '☆'.repeat(5 - review.rating) }}
         </span>
@@ -51,3 +55,16 @@
   }
 
 </section>
+<dialog #reviewDialog class="review-dialog">
+
+  <div class="review-modal-header">
+    <h3>Write a Review</h3>
+
+    <button type="button" class="close-modal-button" aria-label="Close review form" (click)="closeReviewForm()">
+      &times;
+    </button>
+  </div>
+
+  <app-review-form [attractionId]="attractionId()" (reviewSubmitted)="onReviewSubmitted()" />
+
+</dialog>

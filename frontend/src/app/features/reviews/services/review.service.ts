@@ -2,11 +2,11 @@ import { HttpClient } from "@angular/common/http";
 import { inject, Injectable } from "@angular/core";
 import { environment } from "../../../../enviroments/enviroment";
 import { finalize, Observable, of, shareReplay, tap } from "rxjs";
-import { Review, ReviewRequest } from "../models/review.model";
+import { PaginatedReviews, Review, ReviewRequest } from "../models/review.model";
 
 
 interface ReviewCacheEntry {
-    reviews: Review[];
+    reviewsPage: PaginatedReviews;
     expiresAt: number;
 }
 
@@ -16,47 +16,54 @@ interface ReviewCacheEntry {
 export class ReviewService {
 
     private readonly cacheDuration = 5 * 60 * 1000;
-    private readonly reviewCache = new Map<number, ReviewCacheEntry>();
-    private readonly inflightRequests = new Map<number, Observable<Review[]>>();
-
+    private readonly reviewCache = new Map<string, ReviewCacheEntry>();
+    private readonly inflightRequests = new Map<string, Observable<PaginatedReviews>>();
+    private readonly pageSize = 10;
     private readonly http = inject(HttpClient);
     private readonly apiUrl = `${environment.apiUrl}/attractions`;
 
-    getReviewsByAttractionId(attractionId: number): Observable<Review[]> {
+    getReviewsByAttractionId(attractionId: number, page: number = 0): Observable<PaginatedReviews> {
 
-        const cacheEntry = this.reviewCache.get(attractionId);
+        const cacheKey = `${attractionId}:${page}:${this.pageSize}`;
+        const cacheEntry = this.reviewCache.get(cacheKey);
 
         //retursn the review if they are not expired
         if (cacheEntry && cacheEntry.expiresAt > Date.now()) {
-            return of(cacheEntry.reviews);
+            return of(cacheEntry.reviewsPage);
         }
 
         //remove expired cached entry
         if (cacheEntry) {
-            this.reviewCache.delete(attractionId);
+            this.reviewCache.delete(cacheKey);
         }
 
-        const existingRequest = this.inflightRequests.get(attractionId);
+        const existingRequest = this.inflightRequests.get(cacheKey);
         if (existingRequest) {
             return existingRequest;
         }
-        //fetch review from the backend
+        //fetch paginated reviews from the backend
 
-        const requests$ = this.http.get<Review[]>(
-            `${this.apiUrl}/${attractionId}/reviews`
+        const requests$ = this.http.get<PaginatedReviews>(
+            `${this.apiUrl}/${attractionId}/reviews`,
+            {
+                params: {
+                    page: page,
+                    size: this.pageSize
+                }
+            }
         ).pipe(
 
             tap(
-                reviews => {
-                    this.reviewCache.set(attractionId, {
-                        reviews,
+                reviewsPage => {
+                    this.reviewCache.set(cacheKey, {
+                        reviewsPage,
                         expiresAt: Date.now() + this.cacheDuration
                     })
                 }
             ),
             finalize(
                 () => {
-                    this.inflightRequests.delete(attractionId);
+                    this.inflightRequests.delete(cacheKey);
                 }
             ),
             shareReplay({
@@ -65,7 +72,7 @@ export class ReviewService {
             })
 
         );
-        this.inflightRequests.set(attractionId, requests$);
+        this.inflightRequests.set(cacheKey, requests$);
 
         return requests$;
 
@@ -79,10 +86,14 @@ export class ReviewService {
             `${this.apiUrl}/${attractionId}/reviews`, request
 
         ).pipe(
-            //invalidate cached reviews
+            //invalidate cached pages for this attraction
             tap(() => {
-
-                this.reviewCache.delete(attractionId);
+                const cachePrefix = `${attractionId}:`;
+                for (const key of this.reviewCache.keys()) {
+                    if (key.startsWith(cachePrefix)) {
+                        this.reviewCache.delete(key);
+                    }
+                }
             }
 
             )
