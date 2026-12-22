@@ -36,15 +36,20 @@
 
 /* Attraction grid */
 
+/* Attraction grid */
+
 .attractions-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
     gap: 28px;
 }
 
 /* Attraction card */
 
 .attraction-card {
+    display: flex;
+    flex-direction: column;
     overflow: hidden;
     background: #ffffff;
     border: 1px solid #e8edf3;

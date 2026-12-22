@@ -1,70 +1,113 @@
 <section class="reviews-section">
 
-  <button type="button" class="reviews-toggle" (click)="toggleReviews()">
-    {{ isExpanded() ? 'Hide Reviews' : 'View Reviews' }}
+  <button type="button" class="reviews-toggle" (click)="openReviews()">
+    View Reviews
   </button>
 
-  @if (isExpanded()) {
+</section>
 
-  <div class="reviews-header">
-    <h4>Customer Reviews</h4>
+<dialog #reviewsDialog class="review-dialog">
+
+  <div class="review-modal-header">
+
+    <h3>
+      {{ isReviewFormOpen() ? 'Write a Review' : 'Customer Reviews' }}
+    </h3>
+
+    <button type="button" class="close-modal-button" aria-label="Close reviews" (click)="closeReviews()">
+      &times;
+    </button>
+
+  </div>
+
+  @if (isReviewFormOpen()) {
+
+  <app-review-form [attractionId]="attractionId()" (reviewSubmitted)="onReviewSubmitted()" />
+
+  } @else {
+
+  <div class="reviews-dialog-content">
+
+    @if (isLoading()) {
+
+    <p class="review-state">Loading reviews...</p>
+
+    } @else if (errorMessage()) {
+
+    <p class="review-state error-state">
+      {{ errorMessage() }}
+    </p>
+
+    <button type="button" class="load-more-button" (click)="openReviews()">
+      Try Again
+    </button>
+
+    } @else if (reviews().length === 0) {
+
+    <p class="review-state">
+      No reviews yet. Be the first to review this attraction!
+    </p>
+
+    } @else {
+
+    <div class="reviews-scroll-container">
+
+      <div class="reviews-list">
+
+        @for (review of reviews(); track review.id) {
+
+        <article class="review-card">
+
+          <div class="review-rating" [attr.aria-label]="'Rating: ' + review.rating + ' out of 5'">
+
+            <span>
+              {{ '★'.repeat(review.rating) }}{{ '☆'.repeat(5 - review.rating) }}
+            </span>
+
+            <span class="rating-value">
+              {{ review.rating }}/5
+            </span>
+
+          </div>
+
+          <p class="review-comment">
+            {{ review.comment }}
+          </p>
+
+          <p class="review-date">
+            {{ review.createdAt | date:'mediumDate' }}
+          </p>
+
+        </article>
+
+        }
+
+      </div>
+
+    </div>
+
+    @if (hasMoreReviews()) {
+
+    <button type="button" class="load-more-button" [disabled]="isLoadingMore()" (click)="loadMoreReviews()">
+
+      {{ isLoadingMore() ? 'Loading...' : 'Load More Reviews' }}
+
+    </button>
+
+    }
+
+    }
+
+  </div>
+
+  <div class="reviews-dialog-footer">
 
     <button type="button" class="write-review-button" (click)="openReviewForm()">
       Write a Review
     </button>
+
   </div>
-
-  @if (isLoading()) {
-  <p class="review-state">Loading reviews...</p>
-  } @else if (errorMessage()) {
-  <p class="review-state error-state">
-    {{ errorMessage() }}
-  </p>
-  } @else if (reviews().length === 0) {
-  <p class="review-state">
-    No reviews yet. Be the first to review this attraction!
-  </p>
-  } @else {
-  <div class="reviews-list">
-    @for (review of reviews(); track review.id) {
-    <article class="review-card">
-
-      <div class="review-rating" [attr.aria-label]="'Rating: ' + review.rating + ' out of 5'">
-        <span>
-          {{ '★'.repeat(review.rating) }}{{ '☆'.repeat(5 - review.rating) }}
-        </span>
-
-        <span class="rating-value">
-          {{ review.rating }}/5
-        </span>
-      </div>
-
-      <p class="review-comment">
-        {{ review.comment }}
-      </p>
-
-      <p class="review-date">
-        {{ review.createdAt | date:'mediumDate' }}
-      </p>
-
-    </article>
-    }
-  </div>
-  }
 
   }
-
-</section>
-<dialog #reviewDialog class="review-dialog">
-
-  <div class="review-modal-header">
-    <h3>Write a Review</h3>
-
-    <button type="button" class="close-modal-button" aria-label="Close review form" (click)="closeReviewForm()">
-      &times;
-    </button>
-  </div>
-
-  <app-review-form [attractionId]="attractionId()" (reviewSubmitted)="onReviewSubmitted()" />
 
 </dialog>

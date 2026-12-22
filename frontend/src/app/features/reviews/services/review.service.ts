@@ -18,7 +18,7 @@ export class ReviewService {
     private readonly cacheDuration = 5 * 60 * 1000;
     private readonly reviewCache = new Map<string, ReviewCacheEntry>();
     private readonly inflightRequests = new Map<string, Observable<PaginatedReviews>>();
-    private readonly pageSize = 10;
+    private readonly pageSize = 1;
     private readonly http = inject(HttpClient);
     private readonly apiUrl = `${environment.apiUrl}/attractions`;
 

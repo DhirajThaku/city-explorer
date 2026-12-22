@@ -11,18 +11,17 @@ import { ReviewForm } from "../review-form/review-form";
     templateUrl: './review-list.html',
     styleUrl: './review-list.css'
 })
-
 export class ReviewList {
 
-    @ViewChild('reviewDialog')
-    private reviewDialog!: ElementRef<HTMLDialogElement>;
+    @ViewChild('reviewsDialog')
+    private reviewsDialog!: ElementRef<HTMLDialogElement>;
 
     private readonly reviewService = inject(ReviewService);
 
     readonly attractionId = input.required<number>();
 
-    readonly isExpanded = signal(false);
     readonly reviews = signal<Review[]>([]);
+    readonly isReviewFormOpen = signal(false);
 
     readonly isLoading = signal(false);
     readonly isLoadingMore = signal(false);
@@ -32,35 +31,36 @@ export class ReviewList {
 
     private currentPage = 0;
 
-    toggleReviews(): void {
-        if (this.isExpanded()) {
-            this.isExpanded.set(false);
-            return;
-        }
-
-        this.isExpanded.set(true);
+    openReviews(): void {
+        this.reviewsDialog.nativeElement.showModal();
         this.loadReviews();
     }
 
+    closeReviews(): void {
+        this.reviewsDialog.nativeElement.close();
+        this.isReviewFormOpen.set(false);
+    }
+
     openReviewForm(): void {
-        this.reviewDialog.nativeElement.showModal();
+        this.isReviewFormOpen.set(true);
     }
 
     closeReviewForm(): void {
-        this.reviewDialog.nativeElement.close();
+        this.isReviewFormOpen.set(false);
     }
 
     onReviewSubmitted(): void {
-        this.closeReviewForm();
+        this.isReviewFormOpen.set(false);
 
-        // Reset pagination and reload the first page
+        // Reset pagination and reload the latest reviews
         this.reviews.set([]);
         this.currentPage = 0;
+
         this.loadReviews();
     }
 
     loadMoreReviews(): void {
-        if (this.isLoadingMore() || !this.hasMoreReviews()) {
+        if (this.isLoadingMore() || this.isLoading() || !this.hasMoreReviews()) {
             return;
         }
 
@@ -68,6 +68,10 @@ export class ReviewList {
     }
 
     private loadReviews(page: number = 0, append: boolean = false): void {
+
+        if (this.isLoading() || this.isLoadingMore()) {
+            return;
+        }
 
         if (append) {
             this.isLoadingMore.set(true);
