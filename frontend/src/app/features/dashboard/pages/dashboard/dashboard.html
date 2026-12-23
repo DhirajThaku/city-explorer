@@ -64,27 +64,40 @@
 
       @for (place of places(); track place.id) {
 
-      <a class="destination-card" [routerLink]="['/places', place.id]">
 
-        <div class="destination-image">
-          @if (place.imageUrl) {
-          <img [src]="place.imageUrl" [alt]="place.name" />
-          }
-        </div>
+      <div class="destination-card-wrapper">
 
-        <div class="destination-info">
-          <span class="destination-category">
-            {{ place.type }}
-          </span>
+        <a class="destination-card" [routerLink]="['/places', place.id]">
 
-          <h3>{{ place.name }}</h3>
+          <div class="destination-image">
+            @if (place.imageUrl) {
+            <img [src]="place.imageUrl" [alt]="place.name" />
+            }
+          </div>
 
-          <p>{{ place.state }}, {{ place.country }}</p>
+          <div class="destination-info">
+            <span class="destination-category">
+              {{ place.type }}
+            </span>
 
-          <p>{{ place.description }}</p>
-        </div>
+            <h3>{{ place.name }}</h3>
+            <p>{{ place.state }}, {{ place.country }}</p>
+            <p>{{ place.description }}</p>
+          </div>
 
-      </a>
+        </a>
+
+        <button type="button" class="favorite-button" [disabled]="updatingFavoritePlaceIds().has(place.id)"
+          [class.is-favorite]="isFavorite(place.id)" [attr.aria-busy]="updatingFavoritePlaceIds().has(place.id)"
+          [attr.aria-label]="isFavorite(place.id)
+    ? 'Remove ' + place.name + ' from favorites'
+    : 'Add ' + place.name + ' to favorites'" [attr.aria-pressed]="isFavorite(place.id)"
+          (click)="toggleFavorite(place.id)">
+          {{ isFavorite(place.id) ? '♥' : '♡' }}
+        </button>
+
+      </div>
+
 
       }
 

@@ -1,11 +1,12 @@
 
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject, OnInit, signal } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { finalize, timer } from 'rxjs';
 
 import { PlaceService } from '../../../places/services/place.service';
 import { Place } from '../../../places/models/place.model';
 import { RouterLink } from '@angular/router';
+import { FavoriteService } from '../../../favorites/services/favorite.service';
 
 @Component({
     selector: 'app-dashboard',
@@ -13,8 +14,12 @@ import { RouterLink } from '@angular/router';
     templateUrl: './dashboard.html',
     styleUrl: './dashboard.css'
 })
-export class Dashboard {
+export class Dashboard implements OnInit {
 
+    ngOnInit(): void {
+        this.loadFavorites();
+    }
+    readonly updatingFavoritePlaceIds = signal<Set<number>>(new Set());
     private readonly placeService = inject(PlaceService);
 
     readonly searchForm = new FormGroup({
@@ -26,6 +31,11 @@ export class Dashboard {
     readonly hasSearched = signal(false);
     readonly showSearchingLabel = signal(false);
     readonly errorMessage = signal<string | null>(null);
+
+    private readonly favoriteService = inject(FavoriteService);
+
+    readonly favoritePlaceIds = signal<Set<number>>(new Set());
+    readonly favoriteError = signal<string | null>(null);
 
     search(): void {
 
@@ -68,4 +78,86 @@ export class Dashboard {
                 }
             });
     }
+
+    loadFavorites(): void {
+        this.favoriteService.getFavorites().subscribe({
+            next: (favorites) => {
+                this.favoritePlaceIds.set(
+                    new Set(favorites.map(favorite => favorite.placeId))
+                );
+            },
+            error: () => {
+                this.favoriteError.set('Unable to load your favorites.');
+            }
+        });
+    }
+    isFavorite(placeId: number): boolean {
+        return this.favoritePlaceIds().has(placeId);
+    }
+
+
+    toggleFavorite(placeId: number): void {
+        // Prevent duplicate requests for the same place.
+        if (this.updatingFavoritePlaceIds().has(placeId)) {
+            return;
+        }
+
+        this.favoriteError.set(null);
+
+        this.updatingFavoritePlaceIds.update(current => {
+            const updated = new Set(current);
+            updated.add(placeId);
+            return updated;
+        });
+
+        if (this.isFavorite(placeId)) {
+            this.favoriteService.removeFavorite(placeId)
+                .pipe(
+                    finalize(() => this.finishFavoriteUpdate(placeId))
+                )
+                .subscribe({
+                    next: () => {
+                        this.favoritePlaceIds.update(current => {
+                            const updated = new Set(current);
+                            updated.delete(placeId);
+                            return updated;
+                        });
+                    },
+                    error: () => {
+                        this.favoriteError.set(
+                            'Unable to remove favorite. Please try again.'
+                        );
+                    }
+                });
+        } else {
+            this.favoriteService.addFavorite(placeId)
+                .pipe(
+                    finalize(() => this.finishFavoriteUpdate(placeId))
+                )
+                .subscribe({
+                    next: () => {
+                        this.favoritePlaceIds.update(current => {
+                            const updated = new Set(current);
+                            updated.add(placeId);
+                            return updated;
+                        });
+                    },
+                    error: () => {
+                        this.favoriteError.set(
+                            'Unable to add favorite. Please try again.'
+                        );
+                    }
+                });
+        }
+    }
+
+    private finishFavoriteUpdate(placeId: number): void {
+        this.updatingFavoritePlaceIds.update(current => {
+            const updated = new Set(current);
+            updated.delete(placeId);
+            return updated;
+        });
+    }
+
+
 }

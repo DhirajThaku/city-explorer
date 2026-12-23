@@ -49,6 +49,12 @@ export const routes: Routes = [
                 loadComponent: () =>
                     import('./features/places/pages/place-details/place-details')
                         .then(m => m.PlaceDetails)
+            },
+            {
+                path: 'favorites',
+                loadComponent: () =>
+                    import('./features/favorites/pages/favorites/favorites')
+                        .then(m => m.Favorites)
             }
         ]
 

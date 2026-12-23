@@ -1,0 +1,85 @@
+<section class="favorites-page">
+
+  <header class="favorites-header">
+    <span class="section-eyebrow">YOUR COLLECTION</span>
+    <h1>My Favorites</h1>
+    <p>All the places you've saved for your next adventure.</p>
+  </header>
+
+  @if (isLoading()) {
+
+  <div class="favorites-state">
+    <p>Loading your favorites...</p>
+  </div>
+
+  } @else if (errorMessage()) {
+
+  <div class="favorites-state error-state">
+    <p>{{ errorMessage() }}</p>
+    <button type="button" (click)="loadFavorites()">
+      Try Again
+    </button>
+  </div>
+
+  } @else if (favorites().length === 0) {
+
+  <div class="favorites-empty">
+    <div class="empty-heart">♡</div>
+    <h2>No favorites yet</h2>
+    <p>Explore places and save the ones you'd love to visit.</p>
+    <a routerLink="/dashboard" class="explore-button">
+      Explore Places
+    </a>
+  </div>
+
+  } @else {
+
+  <div class="favorites-results-heading">
+    <h2>Saved Places</h2>
+    <span>{{ favorites().length }} saved places</span>
+  </div>
+
+  <div class="favorites-grid">
+
+    @for (favorite of favorites(); track favorite.favoriteId) {
+
+    <article class="favorite-card">
+
+      <a class="favorite-card-link" [routerLink]="['/places', favorite.placeId]">
+
+        <div class="favorite-image">
+          @if (favorite.imageUrl) {
+          <img [src]="favorite.imageUrl" [alt]="favorite.placeName">
+          }
+        </div>
+
+        <div class="favorite-info">
+          <span class="favorite-category">
+            {{ favorite.type }}
+          </span>
+
+          <h3>{{ favorite.placeName }}</h3>
+
+          <p>{{ favorite.state }}, {{ favorite.country }}</p>
+
+          <p>{{ favorite.description }}</p>
+        </div>
+
+      </a>
+
+      <button type="button" class="remove-favorite-button" [disabled]="removingFavoriteIds().has(favorite.placeId)"
+        (click)="removeFavorite(favorite.placeId)">
+        {{ removingFavoriteIds().has(favorite.placeId)
+                            ? 'Removing...'
+                            : '♥ Remove Favorite' }}
+      </button>
+
+    </article>
+
+    }
+
+  </div>
+
+  }
+
+</section>
